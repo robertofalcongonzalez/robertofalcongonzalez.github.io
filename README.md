@@ -8,7 +8,8 @@ Source: https://github.com/robertofalcongonzalez/cineforge-3d-studio
 
 This static page provides the project introduction, privacy policy and a single
 320 Ã— 50 AdSense slot (1992355356) for publisher ca-pub-4434840104092492. Google
-approval is still required. Auto ads remain disabled. The editor uses a different
+approval is still required. Auto ads require a separate check in the AdSense
+dashboard; that setting was not verified in this local revision. The editor uses a different
 origin and has no advertising code.
 
 Every page loads storage-cleanup.js. Only the homepage includes adsense.js,
@@ -37,7 +38,13 @@ Publish the complete directory, including landing.css, favicon.svg, robots.txt,
 sitemap.xml, contact.html, terms.html, 404.html and assets/studio.png.
 No editor bundles or API-key controls belong on this origin.
 
-The studio build still produces separate dist/editor and dist/pages artifacts;
-it does not package this homepage. Preview separately, for example:
-`python -m http.server 5194 --bind 127.0.0.1 --directory sites/adsense-root`.
-See docs/PROJECT_DESCRIPTION.md and docs/landing-plan.md for evidence and scope.
+This repository contains the homepage, not the studio build. Basic preview:
+`python -m http.server 5194 --bind 127.0.0.1` from this directory. That Python
+server does not implement HTTP byte ranges, so video seeking must be checked
+with a range-capable server. The browser test provides one automatically:
+`python tests/verify_homepage.py` (requires Python Playwright and Microsoft Edge).
+
+The practical guide at `#exemplos` uses a real local WebM export of “El mensaje”,
+with native controls, a frame extracted from the clip as poster and no autoplay.
+See [specification and plan](docs/homepage-guide.md) and
+[verification and outstanding public checks](docs/homepage-verification.md).
